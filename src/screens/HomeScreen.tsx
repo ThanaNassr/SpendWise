@@ -21,12 +21,21 @@ export default function HomeScreen() {
           <Text style={styles.amountText}>$200.03</Text>
           <Text style={styles.deltaText}>52% less than last month</Text>
         </View>
-      </LinearGradient>
-
-      <View style={styles.bottomSection}>
         <Text style={styles.bottomSectionLabel}>Recent Transactions</Text>
-        <Text style={styles.sectionLabel}>Bottom Section Here</Text>
-      </View>
+        <View style={styles.bottomSection}>
+          <View style={styles.transactionsOrganizer}>
+            <View style={styles.transactionsList}>
+              <View style={styles.transactionLeftItem}>
+                <Text style={styles.transactionLeftItemText}>Transaction Name</Text>
+                <Text style={styles.transactionDateText}>Yesterday</Text>
+              </View>
+              <View style={styles.transactionRightItem}>
+                <Text style={styles.transactionRightItemText}>$-100.00</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </LinearGradient>
     </View>
   );
 }
@@ -36,7 +45,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   gradientContainer: {
-    flex: 3,
+    flex: 1,
     paddingHorizontal: 24,
   },
   topSection: {
@@ -54,24 +63,75 @@ const styles = StyleSheet.create({
     color: "#111827",
   },
   upperSection: {
-    flex: 2,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingBottom: 48,
-  },
-  bottomSection: {
-    flex: 2,
+    flex: 1,
     justifyContent: "flex-start",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,//dont get what this is for? 
+    paddingBottom: 30,
+  },
+  bottomSection: {
+    flex: 3,
+    justifyContent: "flex-start",
+    alignItems: "stretch",
+    width: "100%",
+    backgroundColor: "rgba(255, 255, 255, 0.85)",
+    borderTopLeftRadius: 70,
+    borderTopRightRadius: 70,
+    marginTop: 12,
     paddingTop: 20,
+    paddingHorizontal: 14,
+    overflow: "hidden",
   },
   bottomSectionLabel: {
     fontSize: 22,
     fontWeight: "500",
     color: "#111827",
+    textAlign: "left",
+  },
+  transactionsList:{
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: "100%",
+    backgroundColor: "rgba(200, 188, 255, 0.85)",
+    borderTopLeftRadius: 90,
+    borderTopRightRadius: 90,
+    borderBottomLeftRadius: 90,
+    borderBottomRightRadius: 90,
+    minHeight: 64,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  transactionsOrganizer:{
+    width: "100%",
+    rowGap: 10,
+  },
+  transactionLeftItem:{
+    justifyContent: "center",
+    alignItems: "flex-start",
+    width: "70%",
+  },
+  transactionRightItem:{
+    justifyContent: "center",
+    alignItems: "flex-end",
+    width: "30%",
+  },
+  transactionLeftItemText:{
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#0F172A",
+    textAlign: "left",
+    marginBottom: 2,
+  },
+  transactionRightItemText:{
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#1E3A8A",
+    textAlign: "right",
+  },
+  transactionDateText:{
+    fontSize: 10,
+    fontWeight: "500",
+    color: "#64748B",
     textAlign: "left",
   },
   sectionLabel: {
