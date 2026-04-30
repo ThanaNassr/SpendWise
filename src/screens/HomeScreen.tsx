@@ -1,7 +1,16 @@
-import {Text, View, Pressable, StyleSheet} from "react-native";
+import {Text, View, Pressable, StyleSheet, FlatList} from "react-native";
 import {LinearGradient} from "expo-linear-gradient";
+import {Transaction} from "../types/transaction";
+import { useState } from "react"; 
+
 
 export default function HomeScreen() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [loading , setLoading] = useState(true);
+  const [error, setError] = useState("");
+  
+
+
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -23,17 +32,22 @@ export default function HomeScreen() {
         </View>
         <Text style={styles.bottomSectionLabel}>Recent Transactions</Text>
         <View style={styles.bottomSection}>
-          <View style={styles.transactionsOrganizer}>
+          <FlatList
+          data = {transactions}
+          keyExtractor = {(item) => item.id}
+          contentContainerStyle={styles.transactionsOrganizer}
+          renderItem = {({item}) => (
             <View style={styles.transactionsList}>
               <View style={styles.transactionLeftItem}>
-                <Text style={styles.transactionLeftItemText}>Transaction Name</Text>
-                <Text style={styles.transactionDateText}>Yesterday</Text>
+                <Text style={styles.transactionLeftItemText}>{item.title}</Text>
+                <Text style={styles.transactionDateText}>{item.date}</Text>
               </View>
               <View style={styles.transactionRightItem}>
-                <Text style={styles.transactionRightItemText}>$-100.00</Text>
-              </View>
+                <Text style={styles.transactionRightItemText}>{item.amount}</Text>
             </View>
           </View>
+          )}
+          />
         </View>
       </LinearGradient>
     </View>
@@ -49,7 +63,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   topSection: {
-    flex: 1,
+    flex: 0.5,
     paddingTop: 64,
     alignItems: "center",
   },
@@ -78,7 +92,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 70,
     marginTop: 12,
     paddingTop: 20,
-    paddingHorizontal: 14,
+    paddingHorizontal: 18,
     overflow: "hidden",
   },
   bottomSectionLabel: {
@@ -104,6 +118,8 @@ const styles = StyleSheet.create({
   transactionsOrganizer:{
     width: "100%",
     rowGap: 10,
+    paddingHorizontal: 4,
+    paddingTop: 20,
   },
   transactionLeftItem:{
     justifyContent: "center",
@@ -120,6 +136,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#0F172A",
     textAlign: "left",
+    width: "100%",
     marginBottom: 2,
   },
   transactionRightItemText:{
@@ -133,6 +150,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     color: "#64748B",
     textAlign: "left",
+    width: "100%",
   },
   sectionLabel: {
     fontSize: 22,
