@@ -17,11 +17,11 @@ export default function SupabaseTestScreen() {
   useEffect(() => {
     const runTest = async () => {
       const { data, error } = await supabase
-        .from("transactions")
+        .from("Transactions")
         .select("*")
         .limit(20);
 
-      if (error) {
+      if(error) {
         setError(error.message);
         setLoading(false);
         return;

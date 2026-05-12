@@ -2,14 +2,42 @@ import {Text, View, Pressable, StyleSheet, FlatList} from "react-native";
 import {LinearGradient} from "expo-linear-gradient";
 import {Transaction} from "../types/transaction";
 import { useState } from "react"; 
+import { getRecentTransactions } from "../services/transactionsService";
+import {useEffect} from "react";
+
 
 
 export default function HomeScreen() {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [data, setTransations] = useState<Transaction[]>([]);
   const [loading , setLoading] = useState(true);
   const [error, setError] = useState("");
-  
 
+  useEffect(() => {
+    loadTransactions();
+    async function loadTransactions() {
+      try {
+        const {data, error} = await getRecentTransactions();
+        if(data === null || data.length === 0) { 
+          console.log("Null Data Returned", data); // security issue but keep for debugging 
+          console.log("Supabase error (same response)", error?.message, error?.code, error);
+          setError(error?.message ?? "");
+          setLoading(true);
+        }
+        else {
+          setTransations(data);
+          setLoading(false);
+          setError("");
+
+        }
+      }
+      catch(error: any) { 
+        console.log("Error loading transactions:", error);
+        setError(error.message);
+        setLoading(false);
+      }
+    }
+    
+  })
 
   return (
     <View style={styles.container}>
@@ -24,7 +52,6 @@ export default function HomeScreen() {
             <Text style={styles.dateText}>Tues, 19 Feb</Text>
           </Pressable>
         </View>
-
         <View style={styles.upperSection}>
           <Text style={styles.sectionLabel}>This Month's Spend</Text>
           <Text style={styles.amountText}>$200.03</Text>
@@ -33,7 +60,7 @@ export default function HomeScreen() {
         <Text style={styles.bottomSectionLabel}>Recent Transactions</Text>
         <View style={styles.bottomSection}>
           <FlatList
-          data = {transactions}
+          data = {data ?? []}
           keyExtractor = {(item) => item.id}
           contentContainerStyle={styles.transactionsOrganizer}
           renderItem = {({item}) => (
