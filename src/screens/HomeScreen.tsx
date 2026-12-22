@@ -1,9 +1,8 @@
 import {Text, View, Pressable, StyleSheet, FlatList} from "react-native";
 import {LinearGradient} from "expo-linear-gradient";
 import {Transaction} from "../types/transaction";
-import { useState } from "react"; 
+import { useState, useEffect } from "react"; 
 import { getRecentTransactions } from "../services/transactionsService";
-import {useEffect} from "react";
 
 
 
@@ -13,7 +12,6 @@ export default function HomeScreen() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    loadTransactions();
     async function loadTransactions() {
       try {
         const {data, error} = await getRecentTransactions();
@@ -21,7 +19,7 @@ export default function HomeScreen() {
           console.log("Null Data Returned", data); // security issue but keep for debugging 
           console.log("Supabase error (same response)", error?.message, error?.code, error);
           setError(error?.message ?? "");
-          setLoading(true);
+          setLoading(false);
         }
         else {
           setTransations(data);
@@ -36,8 +34,8 @@ export default function HomeScreen() {
         setLoading(false);
       }
     }
-    
-  })
+    loadTransactions();
+  }, [])
 
   return (
     <View style={styles.container}>
